@@ -3,272 +3,527 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Reenie+Beanie"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Amatic+SC|Creepster|Nosifer|Special+Elite|Stardos+Stencil"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./normalize.css" />
+    <meta name="color-scheme" content="dark" />
+    <title>Creepy.CSS v2</title>
+    <link rel="icon" href="./eye.svg" />
     <link rel="stylesheet" href="./creepy.css" />
-    <title>CreepyDemo</title>
   </head>
 
-  <body>
-    <audio
-      src="http://amachamusic.chagasi.com/mp3/shoujorei.mp3"
-      autoplay
-      loop
-      preload
-    ></audio>
-    <div class="display">
-      <header class="title bloody-box">
-        <img src="logo.png" />Creepy.CSS
-        <div class="button-group">
-          <div><a href="#class">class</a></div>
-          <div><a href="#element">element</a></div>
-          <div><a href="#javascript">javascript</a></div>
+  <body class="creepy creepy-atmosphere">
+    <div class="creepy-scroll-progress"></div>
+
+    <header class="creepy-box creepy-site-header">
+      <a class="creepy-brand" href="#top"><img src="./logo.png" alt="" />Creepy.CSS</a>
+      <nav>
+        <a href="#fonts">fonts</a>
+        <a href="#buttons">buttons</a>
+        <a href="#forms">forms</a>
+        <a href="#data">data</a>
+        <a href="#boxes">boxes</a>
+        <a href="#overlays">overlays</a>
+        <a href="#js">javascript</a>
+      </nav>
+      <label class="creepy-curse">
+        curse
+        <input type="range" min="0" max="1" step="0.01" value="0.35" data-creepy-curse />
+      </label>
+      <button type="button" class="creepy-btn--ghost" id="bgm" aria-pressed="false">bgm</button>
+    </header>
+
+    <main class="creepy-container" id="top">
+      <!-- ============================ hero ============================ -->
+      <section class="hero">
+        <label class="creepy-check creepy-check--hero">
+          <input type="checkbox" checked />
+          <span class="hero-caption">click the eye</span>
+        </label>
+        <h1 class="creepy-glitch" data-text="Creepy.CSS">Creepy.CSS</h1>
+        <p class="creepy-muted">
+          A creepy UI kit, rewritten eight years later.<br />
+          Plain modern CSS, with WebGL for the parts that have to bleed.
+        </p>
+      </section>
+
+      <div class="creepy-divider"></div>
+
+      <!-- ============================ fonts ============================ -->
+      <section id="fonts" class="creepy-reveal">
+        <h2>Fonts</h2>
+        <p class="creepy-muted">Four horror faces, served locally from <code>creepyfont/</code>.</p>
+
+        <code class="creepy-code">&lt;div class="creepy-onryou"&gt;&lt;/div&gt;</code>
+        <div class="creepy-onryou">
+          Ring is a Japanese mystery horror novel by Koji Suzuki first published in 1991.
+          『リング』は、日本の作家である鈴木光司によるミステリ・ホラー小説。
         </div>
-      </header>
-      <img
-        src="octocat.svg"
-        alt="link to github"
-        class="to-github"
-        onclick="window.open('https://github.com/ssshooter/Creepy.CSS')"
-      />
-      <h2 name="class" id="class">Class</h2>
-      <h3>Fonts</h3>
-      <div class="code">&lt;div class="onryou"&gt;&lt;/div&gt;</div>
-      <div class="onryou">
-        Ring is a Japanese mystery horror novel by Koji Suzuki first published
-        in 1991.
-        『リング』は、日本の作家である鈴木光司によるミステリ・ホラー小説。
-      </div>
-      <div class="code">&lt;div class="zomzi"&gt;&lt;/div&gt;</div>
-      <div class="zomzi">
-        Ring is a Japanese mystery horror novel by Koji Suzuki first published
-        in 1991.
-        『リング』は、日本の作家である鈴木光司によるミステリ・ホラー小説。
-      </div>
-      <div class="code">&lt;div class="death"&gt;&lt;/div&gt;</div>
-      <div class="death">
-        Ring is a Japanese mystery horror novel by Koji Suzuki first published
-        in 1991.
-      </div>
-      <div class="code">&lt;div class="dhand"&gt;&lt;/div&gt;</div>
-      <div class="dhand">
-        Ring is a Japanese mystery horror novel by Koji Suzuki first published
-        in 1991.
-      </div>
 
-      <h3>BLOODY BOX</h3>
-      <div class="code">&lt;div class="bloody-box"&gt;&lt;/div&gt;</div>
-      <a href="#binit">init needed</a>
-      <div class="bloody-box bloody-example">This is a BLOODY BOX.</div>
+        <code class="creepy-code">&lt;div class="creepy-zomzi"&gt;&lt;/div&gt;</code>
+        <div class="creepy-zomzi">
+          Ring is a Japanese mystery horror novel by Koji Suzuki first published in 1991.
+          『リング』は、日本の作家である鈴木光司によるミステリ・ホラー小説。
+        </div>
 
-      <h3>flash</h3>
-      <div class="code">&lt;div class="flash"&gt;&lt;/div&gt;</div>
-      <div class="flash">Hey! hover me!</div>
+        <code class="creepy-code">&lt;div class="creepy-death"&gt;&lt;/div&gt;</code>
+        <div class="creepy-death">
+          Ring is a Japanese mystery horror novel by Koji Suzuki first published in 1991.
+        </div>
 
-      <h3>divider</h3>
-      <div class="code">&lt;div class="divider"&gt;&lt;/div&gt;</div>
-      <br />
-      <div class="divider"></div>
+        <code class="creepy-code">&lt;div class="creepy-dhand"&gt;&lt;/div&gt;</code>
+        <div class="creepy-dhand">
+          Ring is a Japanese mystery horror novel by Koji Suzuki first published in 1991.
+        </div>
 
-      <h2 name="element" id="element">Element</h2>
-      <p>title</p>
-      <h1>This is a Creepy h1</h1>
-      <h2>This is a Creepy h2</h2>
-      <h3>This is a Creepy h3</h3>
-      <h4>This is a Creepy h4</h4>
-      <h5>This is a Creepy h5</h5>
-      <h6>This is a Creepy h6</h6>
+        <p class="creepy-vertical creepy-onryou creepy-arterial" aria-hidden="true">呪怨</p>
+      </section>
 
-      <p>button</p>
-      <button>submit</button> <button class="button-bright">submit</button>
+      <!-- ============================ buttons ============================ -->
+      <section id="buttons" class="creepy-reveal">
+        <h2>Buttons</h2>
+        <p>Bare <code>&lt;button&gt;</code> elements are themed too. Hover them: they bleed.</p>
+        <p>
+          <button type="button">submit</button>
+          <button type="button" class="creepy-btn--bone">bone</button>
+          <button type="button" class="creepy-btn--ghost">ghost</button>
+          <button type="button" class="creepy-btn--curse">cursed</button>
+          <button type="button" disabled>disabled</button>
+        </p>
+        <code class="creepy-code">&lt;button&gt;submit&lt;/button&gt;
+&lt;button class="creepy-btn--bone"&gt;bone&lt;/button&gt;
+&lt;button class="creepy-btn--ghost"&gt;ghost&lt;/button&gt;
+&lt;button class="creepy-btn--curse"&gt;cursed&lt;/button&gt;</code>
+      </section>
 
-      <p>input</p>
-      <input type="text" />
+      <!-- ============================ forms ============================ -->
+      <section id="forms" class="creepy-reveal">
+        <h2>Forms</h2>
 
-      <p>textarea</p>
-      <textarea name="" id="" cols="30" rows="10"></textarea>
+        <form class="creepy-form" onsubmit="return false">
+          <div class="creepy-field">
+            <label for="name">your name</label>
+            <input id="name" name="name" type="text" required pattern=".{3,}" placeholder="at least three letters" />
+            <span class="creepy-field__hint">the name they will carve on the stone.</span>
+            <span class="creepy-field__error">too short. it must be at least three letters.</span>
+          </div>
 
-      <p>select</p>
-      <select name="" id="">
-        <option value="daada">Audition</option>
-        <option value="daada">The Happiness of the Katakuris</option>
-        <option value="daada">Ju-on series</option>
-        <option value="daada">One Missed Call (Chakushin ari) series</option>
-      </select>
+          <div class="creepy-field">
+            <label for="mail">email</label>
+            <input id="mail" name="mail" type="email" placeholder="you@example.com" />
+            <span class="creepy-field__error">that is not an email address.</span>
+          </div>
 
-      <p>radio</p>
-      <div>
-        <input type="radio" name="ra" id="r1" />
-        <label for="r1">Notable films</label>
-        <input type="radio" name="ra" id="r2" />
-        <label for="r2">Notable directors</label>
-      </div>
+          <div class="creepy-field">
+            <label for="msg">last words</label>
+            <textarea id="msg" name="msg" rows="3" placeholder="grows as you type (field-sizing)"></textarea>
+          </div>
 
-      <p>checkbox</p>
-      <div>
-        <input type="checkbox" name="vehicle" value="Bike" id="bike" />
-        <label for="bike">Anime and manga</label>
-      </div>
-      <div>
-        <input type="checkbox" name="vehicle" value="Car" id="car" />
-        <label for="car">Video games</label>
-      </div>
+          <div class="creepy-field">
+            <label for="film">favourite film</label>
+            <select id="film" name="film">
+              <option>Audition</option>
+              <option>The Happiness of the Katakuris</option>
+              <option>Ju-on series</option>
+              <option>One Missed Call (Chakushin ari) series</option>
+            </select>
+          </div>
 
-      <p>table</p>
-      <table>
-        <tr>
-          <th>Film</th>
-          <th>Country</th>
-          <th>Director</th>
-          <th>Music</th>
-        </tr>
-        <tr>
-          <td>Ring</td>
-          <td>Japan</td>
-          <td>Hideo Nakata</td>
-          <td>Kenji Kawai</td>
-        </tr>
-        <tr>
-          <td>Ju-On: The Curse</td>
-          <td>Japan</td>
-          <td>Takashi Shimizu</td>
-          <td>Geirî Ashiya</td>
-        </tr>
-      </table>
+          <fieldset class="creepy-fieldset">
+            <legend>checkbox — an eye opens when you tick it</legend>
+            <label class="creepy-check"><input type="checkbox" name="fear" value="anime" checked /> Anime and manga</label>
+            <label class="creepy-check"><input type="checkbox" name="fear" value="games" /> Video games</label>
+            <label class="creepy-check"><input type="checkbox" name="fear" value="films" checked /> Films</label>
+            <label class="creepy-check"><input type="checkbox" name="fear" value="none" disabled /> I am not afraid</label>
+          </fieldset>
+          <code class="creepy-code">&lt;label class="creepy-check"&gt;
+  &lt;input type="checkbox" checked&gt; Films
+&lt;/label&gt;
 
-      <p>ul li</p>
-      <ul>
-        <li>Forbidden Siren</li>
-        <li>Gakkō no Kaidan series</li>
-        <li>Cursed</li>
-        <li>Kuroneko</li>
-      </ul>
+&lt;!-- or the plain form: any checkbox
+     inside .creepy becomes an eye --&gt;
+&lt;input type="checkbox" id="x"&gt;
+&lt;label for="x"&gt;Films&lt;/label&gt;</code>
 
-      <p>ol li</p>
-      <ol>
-        <li>Corpse Party</li>
-        <li>Fatal Frame</li>
-        <li>Silent Hill</li>
-        <li>Resident Evil</li>
-        <li>Calling</li>
-      </ol>
+          <fieldset class="creepy-fieldset">
+            <legend>radio — a slit pupil</legend>
+            <label><input type="radio" name="kind" value="films" checked /> Notable films</label>
+            <label><input type="radio" name="kind" value="directors" /> Notable directors</label>
+          </fieldset>
 
-      <h2 name="javascript" id="javascript">Javascript</h2>
-      <h3>jumpScare</h3>
-      <button class="js-show">show</button>
-      <button class="js-loop">loop</button>
-      <button class="js-cancelloop">cancel loop</button>
-      <div class="code">jumpScare.show(2000)</div>
-      <div class="code">jumpScare.loop(4000, 1000)</div>
-      <div class="code">jumpScare.cancelLoop()</div>
+          <fieldset class="creepy-fieldset">
+            <legend>switch — a drop in a vein</legend>
+            <label class="creepy-switch"><input type="checkbox" role="switch" checked /> Keep the light on</label>
+          </fieldset>
 
-      <h3 name="binit" id="binit">BLOODY BOX init</h3>
-      <div class="code">creepy.BloodyBoxInit()</div>
+          <div class="creepy-field">
+            <label for="vol">fear level</label>
+            <input id="vol" type="range" min="0" max="100" value="40" />
+          </div>
 
-      <div style="margin-top:80px;">
-        Icons made by
-        <a href="http://www.freepik.com" title="Freepik">Freepik</a> from
-        <a href="https://www.flaticon.com/" title="Flaticon"
-          >www.flaticon.com</a
-        >
-        is licensed by
-        <a
-          href="http://creativecommons.org/licenses/by/3.0/"
-          title="Creative Commons BY 3.0"
-          target="_blank"
-          >CC 3.0 BY</a
-        >
-      </div>
-      <div>BGM is created by Music Atelier Amacha</div>
-      <div>Font from http://www.ankokukoubou.com/</div>
-      <div>
-        References
-        <a href="https://en.wikipedia.org/wiki/Japanese_horror"
-          >Japanese_horror wiki</a
-        >
-      </div>
-    </div>
+          <div class="creepy-field">
+            <label for="ritual">ritual progress</label>
+            <progress id="ritual" value="62" max="100"></progress>
+            <progress></progress>
+          </div>
+
+          <p>
+            <button type="submit">summon</button>
+            <button type="reset" class="creepy-btn--ghost">reset</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- ============================ data ============================ -->
+      <section id="data" class="creepy-reveal">
+        <h2>Table &amp; lists</h2>
+        <table>
+          <caption>Rows with a ticked box are marked.</caption>
+          <thead>
+            <tr>
+              <th scope="col">watched</th>
+              <th scope="col">Film</th>
+              <th scope="col">Country</th>
+              <th scope="col">Director</th>
+              <th scope="col">Music</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><label class="creepy-check"><input type="checkbox" checked /><span class="creepy-sr">Ring</span></label></td>
+              <td>Ring</td>
+              <td>Japan</td>
+              <td>Hideo Nakata</td>
+              <td>Kenji Kawai</td>
+            </tr>
+            <tr>
+              <td><label class="creepy-check"><input type="checkbox" /><span class="creepy-sr">Ju-On: The Curse</span></label></td>
+              <td>Ju-On: The Curse</td>
+              <td>Japan</td>
+              <td>Takashi Shimizu</td>
+              <td>Geirî Ashiya</td>
+            </tr>
+            <tr>
+              <td><label class="creepy-check"><input type="checkbox" checked /><span class="creepy-sr">Kuroneko</span></label></td>
+              <td>Kuroneko</td>
+              <td>Japan</td>
+              <td>Kaneto Shindō</td>
+              <td>Hikaru Hayashi</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="cols">
+          <div>
+            <h3>ul</h3>
+            <ul>
+              <li>Forbidden Siren</li>
+              <li>Gakkō no Kaidan series</li>
+              <li>Cursed</li>
+              <li>Kuroneko</li>
+            </ul>
+          </div>
+          <div>
+            <h3>ol</h3>
+            <ol>
+              <li>Corpse Party</li>
+              <li>Fatal Frame</li>
+              <li>Silent Hill</li>
+              <li>Resident Evil</li>
+              <li>Calling</li>
+            </ol>
+          </div>
+          <div>
+            <h3>blockquote</h3>
+            <blockquote>It is not the house that is haunted. It is you.</blockquote>
+            <p><span class="creepy-badge">cursed</span> <span class="creepy-badge creepy-badge--bone">bone</span> <span class="creepy-badge creepy-badge--bile">bile</span></p>
+            <p><span class="creepy-spinner" role="status" aria-label="loading"></span> <span class="creepy-flash creepy-arterial">hover me</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ boxes ============================ -->
+      <section id="boxes" class="creepy-reveal">
+        <h2>Bloody box</h2>
+        <p>Blood pools under the edge, drips, and lets go. Click the box, or scroll, to make it bleed harder.</p>
+        <div class="creepy-box">This is a BLOODY BOX.</div>
+        <code class="creepy-code">&lt;div class="creepy-box"&gt;This is a BLOODY BOX.&lt;/div&gt;</code>
+
+        <h3>Cards</h3>
+        <p class="creepy-muted">Each card lays itself out from its own width (container query), not the viewport's.</p>
+        <div class="cards">
+          <article class="creepy-card">
+            <div class="creepy-card__inner">
+              <div class="creepy-card__media creepy-onryou" aria-hidden="true">呪</div>
+              <div>
+                <h4>The Grudge</h4>
+                <p class="creepy-muted">A wide card: media beside the text.</p>
+              </div>
+            </div>
+          </article>
+          <article class="creepy-card creepy-card--narrow">
+            <div class="creepy-card__inner">
+              <div class="creepy-card__media creepy-onryou" aria-hidden="true">怨</div>
+              <div>
+                <h4>Ju-on</h4>
+                <p class="creepy-muted">A narrow one: stacked.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================ overlays ============================ -->
+      <section id="overlays" class="creepy-reveal">
+        <h2>Overlays</h2>
+        <div class="cols">
+          <div>
+            <h3>details</h3>
+            <details>
+              <summary>What is in the box</summary>
+              <p>Something that moves when you are not looking. The disclosure itself opens like an eye.</p>
+            </details>
+            <details open>
+              <summary>Already open</summary>
+              <p>Height animates with <code>interpolate-size</code> and <code>::details-content</code>.</p>
+            </details>
+          </div>
+          <div>
+            <h3>dialog</h3>
+            <button type="button" class="creepy-btn--bone" data-open-dialog>open dialog</button>
+            <dialog id="dialog">
+              <h3>Are you still there?</h3>
+              <p>Native <code>&lt;dialog&gt;</code>, animated in and out with <code>@starting-style</code>.</p>
+              <form method="dialog">
+                <button type="submit" class="creepy-btn--ghost">close</button>
+              </form>
+            </dialog>
+          </div>
+          <div>
+            <h3>popover</h3>
+            <p>
+              <button type="button" class="creepy-btn--ghost creepy-tip" popovertarget="tip">hover or click for a tip</button>
+              <span id="tip" popover>Nothing is behind you. Probably.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ javascript ============================ -->
+      <section id="js" class="creepy-reveal">
+        <h2>Javascript</h2>
+        <h3>jumpScare</h3>
+        <p>No image: a full-screen eye snaps open. Pass a URL to scare with a picture instead.</p>
+        <p>
+          <button type="button" class="js-show">show</button>
+          <button type="button" class="js-loop creepy-btn--ghost">loop</button>
+          <button type="button" class="js-cancelloop creepy-btn--ghost">cancel loop</button>
+        </p>
+        <code class="creepy-code">const scare = creepy.jumpScare()        // or creepy.jumpScare('scary.jpg')
+scare.show(1200)
+scare.loop(4000, 1000)
+scare.cancelLoop()</code>
+
+        <h3>the rest of the API</h3>
+        <code class="creepy-code">creepy.setCurse(0.8)                     // 0 … 1, drives CSS and shaders
+creepy.eye(canvas, { open: true })       // a free-standing eye on your own canvas
+creepy.refresh()                         // pick up checkboxes / boxes added later
+creepy.screech()                         // synthesised sting, no asset</code>
+      </section>
+
+      <div class="creepy-divider"></div>
+
+      <footer class="creepy-muted">
+        <p>
+          Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from
+          <a href="https://www.flaticon.com/">www.flaticon.com</a> is licensed by
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC 3.0 BY</a>.
+        </p>
+        <p>BGM is created by Music Atelier Amacha. Fonts from <a href="http://www.ankokukoubou.com/">ankokukoubou.com</a>.</p>
+        <p>References: <a href="https://en.wikipedia.org/wiki/Japanese_horror">Japanese horror</a>.</p>
+      </footer>
+    </main>
+
+    <img
+      src="./octocat.svg"
+      alt="Creepy.CSS on GitHub"
+      class="to-github"
+      onclick="window.open('https://github.com/ssshooter/Creepy.CSS')"
+    />
+
+    <audio id="bgm-audio" src="./bgm.mp3" loop preload="none"></audio>
+
+    <script src="./creepy.js"></script>
+    <script>
+      // ---- jumpscare ----
+      const scare = creepy.jumpScare()
+      document.querySelector('.js-show').addEventListener('click', () => scare.show(1200))
+      document.querySelector('.js-loop').addEventListener('click', () => scare.loop(4000, 1000))
+      document.querySelector('.js-cancelloop').addEventListener('click', () => scare.cancelLoop())
+
+      // ---- dialog ----
+      const dialog = document.getElementById('dialog')
+      document.querySelector('[data-open-dialog]').addEventListener('click', () => dialog.showModal())
+
+      // ---- BGM (browsers only allow it after a click) ----
+      const bgmBtn = document.getElementById('bgm')
+      const bgm = document.getElementById('bgm-audio')
+      bgmBtn.addEventListener('click', () => {
+        const on = bgm.paused
+        if (on) bgm.play()
+        else bgm.pause()
+        bgmBtn.setAttribute('aria-pressed', String(on))
+        bgmBtn.textContent = on ? 'bgm: on' : 'bgm'
+      })
+    </script>
+
+    <style>
+      /* demo page only — none of this belongs to the library */
+      .creepy .creepy-site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1.5rem;
+        padding: 0.7rem 1.25rem;
+      }
+      .creepy-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: 'dhand', cursive;
+        font-size: 1.8rem;
+        color: #fff;
+        text-decoration: none;
+      }
+      .creepy-brand img {
+        block-size: 2rem;
+      }
+      .creepy-site-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+        margin-inline-start: auto;
+        font-family: 'zomzi', cursive;
+        font-size: 1.1rem;
+      }
+      .creepy-site-header nav a {
+        color: #fff;
+        text-decoration: none;
+      }
+      .creepy-site-header nav a:hover {
+        text-decoration: underline;
+      }
+      .creepy-curse {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .creepy .creepy-curse input {
+        inline-size: 8rem;
+      }
+      #bgm {
+        padding: 0.35em 0.9em;
+        font-size: 0.8rem;
+        color: #fff;
+        box-shadow: inset 0 0 0 1px #fff6;
+      }
+
+      .hero {
+        display: grid;
+        justify-items: center;
+        gap: 1.5rem;
+        padding-block: 3.5rem 1rem;
+        text-align: center;
+      }
+      .hero h1 {
+        margin-block: 0.4em 0;
+      }
+      .hero-caption {
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--creepy-ash);
+      }
+
+      section {
+        padding-block: 2rem;
+        scroll-margin-block-start: 6rem;
+      }
+      section > h2 {
+        margin-block-start: 0;
+      }
+      #fonts {
+        position: relative;
+      }
+      #fonts .creepy-vertical {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        margin: 0;
+        font-size: 2.5rem;
+        opacity: 0.5;
+      }
+
+      .creepy-form {
+        display: grid;
+        gap: 1.25rem;
+        max-inline-size: 34rem;
+      }
+      .creepy-fieldset {
+        display: grid;
+        gap: 0.6rem;
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid var(--creepy-line);
+        border-radius: var(--creepy-radius);
+      }
+      .creepy-fieldset legend {
+        padding-inline: 0.5em;
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--creepy-ash);
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 2rem;
+        margin-block-start: 2rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+      }
+      .creepy-card--narrow {
+        max-inline-size: 18rem;
+      }
+      @media (max-width: 40rem) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .to-github {
+        position: fixed;
+        inset-block-end: 1.5rem;
+        inset-inline-end: 1.5rem;
+        inline-size: 5rem;
+        cursor: pointer;
+        filter: drop-shadow(0 0 0.6rem #000);
+        transition: rotate 0.3s var(--creepy-spring);
+      }
+      .to-github:hover {
+        rotate: -8deg;
+      }
+      footer {
+        padding-block: 1rem 6rem;
+        font-size: 0.85rem;
+      }
+    </style>
   </body>
-  <style>
-    p {
-      font-size: 1.2em;
-      text-transform: capitalize;
-    }
-    button {
-      margin-right: 20px;
-    }
-    .code {
-      font-family: monospace;
-      margin: 10px 0;
-    }
-    .display {
-      box-sizing: border-box;
-      max-width: 800px;
-      padding: 0 30px;
-      margin: 100px auto 20px;
-    }
-    .to-github {
-      position: fixed;
-      width: 100px;
-      bottom: 30px;
-      right: 30px;
-    }
-    .title {
-      box-sizing: border-box;
-      position: fixed;
-      width: 100%;
-      top: 0;
-      right: 0;
-      font-size: 3rem;
-      font-family: 'dhand', cursive;
-      margin-top: 0;
-      padding-left: 30px;
-      z-index: 2;
-      vertical-align: middle;
-    }
-    .title img {
-      height: 3rem;
-      vertical-align: middle;
-    }
-    .title .button-group {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 3rem;
-      font-family: 'zomzi', cursive;
-      font-size: 2rem;
-    }
-    .title .button-group div {
-      display: inline-block;
-    }
-    .bloody-example {
-      width: 200px;
-      height: 50px;
-      padding: 10px;
-    }
-  </style>
-  <script src="./creepy.js"></script>
-  <script>
-    let jumpScare = creepy.jumpScare(
-      'https://wx3.sinaimg.cn/mw690/686d7361ly1fsfd8dlce1j20qo0k0wnn.jpg'
-    )
-    document.querySelector('.js-show').addEventListener('click', () => {
-      jumpScare.show(2000)
-    })
-    document.querySelector('.js-loop').addEventListener('click', () => {
-      jumpScare.loop(4000, 1000)
-    })
-    document.querySelector('.js-cancelloop').addEventListener('click', () => {
-      jumpScare.cancelLoop()
-    })
-    creepy.BloodyBoxInit()
-  </script>
 </html>
