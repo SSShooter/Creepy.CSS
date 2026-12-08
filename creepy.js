@@ -13,6 +13,9 @@
 
   var VERSION = '2.0.0';
   var MAX_DROPS = 16;
+  /* the shared WebGL surface: big enough for the largest eye (1280×800) and the widest drip (1600×192) */
+  var SURF_W = 1600;
+  var SURF_H = 800;
 
   /* ------------------------------------------------------------------ *
    * helpers
@@ -119,6 +122,8 @@
     '  vec2 p = (gl_FragCoord.xy / uRes - 0.5) * vec2(aspect, 1.0);',
     '  p.y += 0.03; // sit a little low: room for the lashes',
     '  float aa = 1.5 / uRes.y;',
+    '  float px = 1.0 / uRes.y; // one device pixel, in the same units as p',
+    '  float tiny = clamp(1.0 - uRes.y / 220.0, 0.0, 1.0); // 1 on a checkbox-sized eye, 0 on a big one',
     '',
     '  // ---- lids ----',
     '  float W = 0.45 * aspect;',
@@ -127,7 +132,7 @@
     '  float archL = max(1.0 - xn * xn, 0.0);',
     '  float xu = xn + 0.09 * open * archL; // the upper lid peaks towards the nose',
     '  float archU = max(1.0 - xu * xu, 0.0);',
-    '  float rest = -0.07 * archL;         // where the lids meet when shut',
+    '  float rest = -0.1 * archL;          // where the lids meet when shut',
     '  float up = mix(rest, 0.36 * pow(archU, 0.7), open);',
     '  float lo = mix(rest, -0.27 * pow(archL, 0.95), open);',
     '  float dUp = up - p.y;',
@@ -198,30 +203,36 @@
     '  ball += vec3(0.9, 0.75, 0.75) * inv(0.0, 0.022, dLo) * smoothstep(0.0, 0.006, dLo) * 0.35;',
     '',
     '  // ---- skin, lashes ----',
-    '  vec2 e = p / vec2(0.485 * aspect, 0.47);',
+    '  // shut, the lid is flatter and dimmer: the seam has to read as a line, not as a ball',
+    '  vec2 e = p / vec2(0.485 * aspect, mix(0.47, 0.4, shut));',
     '  float rr = dot(e, e);',
     '  float bulge = sqrt(max(0.0, 1.0 - rr));',
-    '  float skinA = (1.0 - smoothstep(0.3, 1.0, rr)) * 0.8;',
+    '  float skinA = (1.0 - smoothstep(0.3, 1.0, rr)) * mix(0.8, 0.7, shut);',
     '  vec3 skin = mix(vec3(0.05, 0.02, 0.03), vec3(0.19, 0.065, 0.075), bulge);',
+    '  skin *= mix(1.0, 0.85, shut);',
     '  float crease = inv(0.0, 0.016, abs(p.y - (up + 0.06 + 0.07 * open)))',
     '               * smoothstep(0.0, 0.25, archL) * (1.0 - mEye);',
     '  skin = mix(skin, vec3(0.02, 0.0, 0.01), crease * 0.7);',
     '',
-    '  float cellPx = 2.0 * W / 60.0 * uRes.y;',
-    '  float wBase = max(0.15, 0.9 / cellPx);',
+    '  // fewer, thicker lashes on small canvases so each one stays a readable stroke',
+    '  float openC = clamp(open, 0.0, 1.0);',
+    '  float cells = clamp(floor(W / (4.0 * px)), 6.0, 30.0);',
+    '  float wBase = clamp(0.9 * px / (W / cells), 0.15, 0.34);',
     '  float inX = step(abs(xn), 0.985);',
     '  float lean = smoothstep(-0.4, 0.4, xn);',
     '  float tU = -dUp;',
-    '  float sU = (p.x + tU * (0.45 + 1.6 * tU) * lean) / W * 30.0 + 100.0;',
+    '  float sU = (p.x + tU * (0.45 + 1.6 * tU) * lean) / W * cells + 100.0;',
     '  float lenU = (0.04 + 0.07 * hash(vec2(floor(sU), uSeed))) * (0.35 + 0.65 * abs(xn));',
     '  float wU = max(wBase * (1.0 - clamp(tU / lenU, 0.0, 1.0)), 0.002);',
-    '  float lashU = inv(wU * 0.35, wU, abs(fract(sU) - 0.5)) * step(0.0, tU) * step(tU, lenU) * inX;',
+    '  float lashU = inv(wU * 0.35, wU, abs(fract(sU) - 0.5)) * step(0.0, tU) * step(tU, lenU) * inX',
+    '              * smoothstep(0.03, 0.3, open); // folded away while the eye is shut',
     '  float tL = dLo;',
-    '  float sL = (p.x - tL * (0.35 + 1.2 * tL) * lean) / W * 24.0 + 100.0;',
-    '  float lenL = (0.016 + 0.03 * hash(vec2(floor(sL), uSeed + 5.0))) * (0.4 + 0.6 * abs(xn));',
+    '  float sL = (p.x - tL * (0.35 + 1.2 * tL) * lean) / W * cells * 0.8 + 100.0;',
+    '  float lenL = (0.016 + 0.03 * hash(vec2(floor(sL), uSeed + 5.0))) * (0.4 + 0.6 * abs(xn))',
+    '             * mix(1.8, 1.0, openC) * mix(1.0, 2.0, tiny); // they hang down once the lids close',
     '  float wL = max(wBase * (1.0 - clamp(tL / lenL, 0.0, 1.0)), 0.002);',
     '  float lashL = inv(wL * 0.35, wL, abs(fract(sL) - 0.5)) * step(0.0, tL) * step(tL, lenL) * inX;',
-    '  float lashA = max(lashU * 0.6, lashL * 0.35);',
+    '  float lashA = max(lashU * 0.6, lashL * mix(0.5, 0.35, openC));',
     '  float lashLine = inv(0.004, 0.026, abs(dUp)) * inX * (1.0 - mEye);',
     '',
     '  // ---- compose (premultiplied alpha) ----',
@@ -237,9 +248,14 @@
     '  pm += vec3(0.75, 0.03, 0.06) * halo * 0.4;',
     '  a = max(a, halo * 0.45);',
     '  // something is still looking out through the sealed slit',
-    '  float slit = exp(-abs(p.y - rest) * 26.0) * inv(0.55, 1.0, abs(xn)) * shut;',
-    '  pm += vec3(0.75, 0.03, 0.06) * slit * (0.5 + 0.3 * sin(uTime * 1.7 + uSeed * 6.0)) * 0.9;',
-    '  a = max(a, slit * 0.9);',
+    '  float dy = abs(p.y - rest);',
+    '  float fall = 1.0 / max(0.036, (1.3 + 1.2 * tiny) * px);',
+    '  float pulse = 0.7 + 0.25 * sin(uTime * 1.7 + uSeed * 6.0);',
+    '  float slit = exp(-dy * fall) * inv(0.45, 0.98, abs(xn)) * shut;',
+    '  float core = exp(-dy * fall * 2.6) * inv(0.15, 0.75, abs(xn)) * shut;',
+    '  pm += vec3(0.75, 0.03, 0.06) * slit * pulse * (0.9 + 0.5 * tiny);',
+    '  pm += vec3(1.0, 0.42, 0.34) * core * pulse * (0.45 + 0.35 * tiny);',
+    '  a = max(a, max(slit, core) * 0.9);',
     '  gl_FragColor = vec4(pm, a);',
     '}',
   ].join('\n');
@@ -304,6 +320,10 @@
 
   function createRenderer() {
     var canvas = document.createElement('canvas');
+    // one fixed size for everything: resizing a WebGL canvas reallocates its buffer, and a
+    // drawImage straight after a resize can pick up the previous frame instead of the new one
+    canvas.width = SURF_W;
+    canvas.height = SURF_H;
     var opts = {
       alpha: true,
       premultipliedAlpha: true,
@@ -360,11 +380,9 @@
 
     function draw(name, frag, w, h, set) {
       if (lost) return false;
+      w = Math.min(w, SURF_W);
+      h = Math.min(h, SURF_H);
       var p = program(name, frag);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
       gl.viewport(0, 0, w, h);
       gl.useProgram(p.prog);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -373,6 +391,13 @@
       set(p, uniform);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return true;
+    }
+
+    /* copy what was just drawn (the bottom-left w×h block, in GL space) onto a 2D canvas */
+    function blit(ctx, w, h, dw, dh) {
+      w = Math.min(w, SURF_W);
+      h = Math.min(h, SURF_H);
+      ctx.drawImage(canvas, 0, SURF_H - h, w, h, 0, 0, dw, dh);
     }
 
     canvas.addEventListener('webglcontextlost', function (e) {
@@ -386,7 +411,7 @@
     });
 
     setup();
-    return { canvas: canvas, gl: gl, draw: draw, get lost() { return lost; } };
+    return { canvas: canvas, gl: gl, draw: draw, blit: blit, get lost() { return lost; } };
   }
 
   /* ------------------------------------------------------------------ *
@@ -619,7 +644,10 @@
 
     if (busy) this.frames = 3;
     if (busy || this.frames > 0) return 0;
-    if (!open) return 200; // the sealed slit keeps breathing
+    if (!open) {
+      this.frames = 1; // the sealed slit keeps breathing, so it has to be drawn again
+      return 200;
+    }
     var next = this.nextBlink;
     if (!calm) next = Math.min(next, this.nextSaccade);
     if (t - pointer.t < 2500) next = Math.min(next, pointer.t + 2500);
@@ -642,6 +670,11 @@
     // small eyes are drawn at twice their size and scaled down: cleaner lashes and veins
     var w = clamp(Math.round(cssW * dpr * (cssW < 160 ? 2 : 1)), 48, 1280);
     var h = Math.max(2, Math.round((w * cssH) / cssW));
+    if (h > SURF_H) {
+      // taller than the shared surface: shrink it instead of squashing the eye
+      w = Math.max(2, Math.round((w * SURF_H) / h));
+      h = SURF_H;
+    }
     var s = this.s;
     var curse = this.curse === undefined ? state.curse : this.curse;
     var ok = renderer.draw('eye', EYE_FRAG, w, h, function (p, u) {
@@ -655,7 +688,7 @@
       gl.uniform1f(u(p, 'uBlink'), this.blink);
       gl.uniform1f(u(p, 'uSeed'), this.seed);
     }.bind(this));
-    if (ok) this.ctx.drawImage(renderer.canvas, 0, 0, w, h, 0, 0, dw, dh);
+    if (ok) renderer.blit(this.ctx, w, h, dw, dh);
   };
 
   Eye.prototype.setOpen = function (open) {
@@ -821,8 +854,8 @@
         b[i] = d.r0 + Math.min(d.len, 40) * 0.11;
       }
     }
-    var w = this.canvas.width;
-    var h = this.canvas.height;
+    var w = Math.min(this.canvas.width, SURF_W);
+    var h = Math.min(this.canvas.height, SURF_H);
     var self = this;
     var ok = renderer.draw('drip', DRIP_FRAG, w, h, function (p, u) {
       var gl = renderer.gl;
@@ -837,7 +870,7 @@
       gl.uniform4fv(u(p, 'uDrops[0]'), a);
       gl.uniform1fv(u(p, 'uRad[0]'), b);
     });
-    if (ok) this.ctx.drawImage(renderer.canvas, 0, 0, w, h, 0, 0, w, h);
+    if (ok) renderer.blit(this.ctx, w, h, w, h);
   };
 
   /* ------------------------------------------------------------------ *
@@ -912,26 +945,40 @@
     el.className = 'creepy-jumpscare';
     el.setAttribute('role', 'alert');
     var eye = null;
+    var cv = null;
     if (src) {
       var img = new Image();
       img.alt = '';
       img.src = src;
       el.appendChild(img);
     } else {
-      var cv = document.createElement('canvas');
+      cv = document.createElement('canvas');
       cv.style.cssText = 'inline-size:100vw;block-size:100vh';
       el.appendChild(cv);
-      if (renderer) {
-        eye = new Eye({ canvas: cv, curse: 1 });
-        eyes.push(eye);
-      }
     }
     document.body.appendChild(el);
+
+    /* the eye needs the renderer, which may not exist yet when this is called */
+    function ensureEye() {
+      if (eye || !cv) return;
+      if (!renderer) {
+        try {
+          renderer = createRenderer();
+        } catch (err) {
+          renderer = null;
+        }
+      }
+      if (!renderer) return;
+      eye = new Eye({ canvas: cv, curse: 1 });
+      eyes.push(eye);
+    }
+    ensureEye();
 
     var hideTimer = 0;
     var loopTimer = 0;
 
     function show(during) {
+      ensureEye();
       clearTimeout(hideTimer);
       el.classList.add('is-on');
       if (eye) {
