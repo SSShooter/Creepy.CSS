@@ -1,0 +1,33 @@
+{
+  "name": "creepy.css",
+  "version": "2.0.0",
+  "description": "A creepy UI kit. Plain modern CSS, plus a small WebGL script for the parts that have to bleed.",
+  "keywords": [
+    "css",
+    "ui-kit",
+    "horror",
+    "halloween",
+    "webgl",
+    "theme"
+  ],
+  "license": "MIT",
+  "files": [
+    "creepy.css",
+    "creepy.js",
+    "creepyfont/**/*.TTF",
+    "cursor.png"
+  ],
+  "main": "creepy.js",
+  "exports": {
+    ".": "./creepy.js",
+    "./creepy.css": "./creepy.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ssshooter/Creepy.CSS.git"
+  },
+  "sideEffects": [
+    "*.css",
+    "creepy.js"
+  ]
+}

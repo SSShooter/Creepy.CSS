@@ -10,16 +10,45 @@ Open `index.html` for the live demo.
 
 ## Quick start
 
+Install from npm:
+
+```sh
+npm install creepy.css
+```
+
+Import the CSS and JS (paths resolve inside the package):
+
 ```html
 <head>
-  <link rel="stylesheet" href="./creepy.css" />
+  <link rel="stylesheet" href="node_modules/creepy.css/creepy.css" />
 </head>
 <body class="creepy creepy-atmosphere">
   <div class="creepy-scroll-progress"></div>
   ...
-  <script src="./creepy.js"></script>
+  <script type="module">
+    import 'creepy.css';
+  </script>
 </body>
 ```
+
+Or with a bundler (Vite, webpack, esbuild…):
+
+```js
+import 'creepy.css/creepy.css';
+import 'creepy.css';
+```
+
+Or without any install, straight from a CDN:
+
+```html
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/creepy.css@2/creepy.css" />
+</head>
+...
+<script src="https://cdn.jsdelivr.net/npm/creepy.css@2/creepy.js"></script>
+```
+
+Fonts (`creepyfont/`) and `cursor.png` ship inside the package and are referenced by relative URLs in `creepy.css`, so importing the stylesheet as-is keeps them working. `bgm.mp3`, `eye.svg` and the other demo assets are not included — grab them from the repo if you want the demo page.
 
 `creepy.js` initialises itself on `DOMContentLoaded`; it finds every `.creepy` root and upgrades the checkboxes and bloody boxes inside it.
 
