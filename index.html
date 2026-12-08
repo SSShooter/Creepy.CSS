@@ -7,6 +7,161 @@
     <title>Creepy.CSS v2</title>
     <link rel="icon" href="./eye.svg" />
     <link rel="stylesheet" href="./creepy.css" />
+    <!-- fonts used above the fold: preload so the horror faces arrive before first paint -->
+    <link rel="preload" href="./creepyfont/DemonHands/DemonHands.TTF" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./creepyfont/ankokuzonji/Zomzi.TTF" as="font" type="font/ttf" crossorigin />
+    <style>
+      /* demo page only — none of this belongs to the library.
+         Kept in <head> so the header never paints unstyled. */
+      .creepy .creepy-site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem 1.5rem;
+        padding: 0.7rem 1.25rem;
+      }
+      .creepy-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: 'dhand', cursive;
+        font-size: 1.8rem;
+        color: #fff;
+        text-decoration: none;
+      }
+      .creepy-brand img {
+        block-size: 2rem;
+      }
+      .creepy-site-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+        margin-inline-start: auto;
+        font-family: 'zomzi', cursive;
+        font-size: 1.1rem;
+      }
+      .creepy-site-header nav a {
+        color: #fff;
+        text-decoration: none;
+      }
+      .creepy-site-header nav a:hover {
+        text-decoration: underline;
+      }
+      .creepy-curse {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .creepy .creepy-curse input {
+        inline-size: 8rem;
+      }
+      #bgm {
+        padding: 0.35em 0.9em;
+        font-size: 0.8rem;
+        color: #fff;
+        box-shadow: inset 0 0 0 1px #fff6;
+      }
+
+      .hero {
+        display: grid;
+        justify-items: center;
+        gap: 1.5rem;
+        padding-block: 3.5rem 1rem;
+        text-align: center;
+      }
+      .hero h1 {
+        margin-block: 0.4em 0;
+      }
+      .hero-caption {
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--creepy-ash);
+      }
+
+      section {
+        padding-block: 2rem;
+        scroll-margin-block-start: 6rem;
+      }
+      section > h2 {
+        margin-block-start: 0;
+      }
+      #fonts {
+        position: relative;
+      }
+      #fonts .creepy-vertical {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        margin: 0;
+        font-size: 2.5rem;
+        opacity: 0.5;
+      }
+
+      .creepy-form {
+        display: grid;
+        gap: 1.25rem;
+        max-inline-size: 34rem;
+      }
+      .creepy-fieldset {
+        display: grid;
+        gap: 0.6rem;
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid var(--creepy-line);
+        border-radius: var(--creepy-radius);
+      }
+      .creepy-fieldset legend {
+        padding-inline: 0.5em;
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--creepy-ash);
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 2rem;
+        margin-block-start: 2rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+      }
+      .creepy-card--narrow {
+        max-inline-size: 18rem;
+      }
+      @media (max-width: 40rem) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .to-github {
+        position: fixed;
+        inset-block-end: 1.5rem;
+        inset-inline-end: 1.5rem;
+        inline-size: 5rem;
+        cursor: pointer;
+        filter: drop-shadow(0 0 0.6rem #000);
+        transition: rotate 0.3s var(--creepy-spring);
+      }
+      .to-github:hover {
+        rotate: -8deg;
+      }
+      footer {
+        padding-block: 1rem 6rem;
+        font-size: 0.85rem;
+      }
+    </style>
   </head>
 
   <body class="creepy creepy-atmosphere">
@@ -374,156 +529,5 @@ creepy.screech()                         // synthesised sting, no asset</code>
       })
     </script>
 
-    <style>
-      /* demo page only — none of this belongs to the library */
-      .creepy .creepy-site-header {
-        position: sticky;
-        inset-block-start: 0;
-        z-index: 20;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.6rem 1.5rem;
-        padding: 0.7rem 1.25rem;
-      }
-      .creepy-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-family: 'dhand', cursive;
-        font-size: 1.8rem;
-        color: #fff;
-        text-decoration: none;
-      }
-      .creepy-brand img {
-        block-size: 2rem;
-      }
-      .creepy-site-header nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.2rem 1rem;
-        margin-inline-start: auto;
-        font-family: 'zomzi', cursive;
-        font-size: 1.1rem;
-      }
-      .creepy-site-header nav a {
-        color: #fff;
-        text-decoration: none;
-      }
-      .creepy-site-header nav a:hover {
-        text-decoration: underline;
-      }
-      .creepy-curse {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 0.75rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-      .creepy .creepy-curse input {
-        inline-size: 8rem;
-      }
-      #bgm {
-        padding: 0.35em 0.9em;
-        font-size: 0.8rem;
-        color: #fff;
-        box-shadow: inset 0 0 0 1px #fff6;
-      }
-
-      .hero {
-        display: grid;
-        justify-items: center;
-        gap: 1.5rem;
-        padding-block: 3.5rem 1rem;
-        text-align: center;
-      }
-      .hero h1 {
-        margin-block: 0.4em 0;
-      }
-      .hero-caption {
-        font-size: 0.8rem;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--creepy-ash);
-      }
-
-      section {
-        padding-block: 2rem;
-        scroll-margin-block-start: 6rem;
-      }
-      section > h2 {
-        margin-block-start: 0;
-      }
-      #fonts {
-        position: relative;
-      }
-      #fonts .creepy-vertical {
-        position: absolute;
-        inset-block-start: 0;
-        inset-inline-end: 0;
-        margin: 0;
-        font-size: 2.5rem;
-        opacity: 0.5;
-      }
-
-      .creepy-form {
-        display: grid;
-        gap: 1.25rem;
-        max-inline-size: 34rem;
-      }
-      .creepy-fieldset {
-        display: grid;
-        gap: 0.6rem;
-        margin: 0;
-        padding: 1rem;
-        border: 1px solid var(--creepy-line);
-        border-radius: var(--creepy-radius);
-      }
-      .creepy-fieldset legend {
-        padding-inline: 0.5em;
-        font-size: 0.8rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--creepy-ash);
-      }
-
-      .cols {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-        gap: 2rem;
-        margin-block-start: 2rem;
-      }
-      .cards {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 1rem;
-      }
-      .creepy-card--narrow {
-        max-inline-size: 18rem;
-      }
-      @media (max-width: 40rem) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .to-github {
-        position: fixed;
-        inset-block-end: 1.5rem;
-        inset-inline-end: 1.5rem;
-        inline-size: 5rem;
-        cursor: pointer;
-        filter: drop-shadow(0 0 0.6rem #000);
-        transition: rotate 0.3s var(--creepy-spring);
-      }
-      .to-github:hover {
-        rotate: -8deg;
-      }
-      footer {
-        padding-block: 1rem 6rem;
-        font-size: 0.85rem;
-      }
-    </style>
   </body>
 </html>
