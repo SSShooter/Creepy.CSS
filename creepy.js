@@ -397,6 +397,9 @@
     function blit(ctx, w, h, dw, dh) {
       w = Math.min(w, SURF_W);
       h = Math.min(h, SURF_H);
+      // resizing a 2D canvas resets its context, so this cannot be set once at construction:
+      // each frame replaces the last, never stacks on it
+      ctx.globalCompositeOperation = 'copy';
       ctx.drawImage(canvas, 0, SURF_H - h, w, h, 0, 0, dw, dh);
     }
 
@@ -526,7 +529,6 @@
       this.label.classList.add('creepy-eye-host');
     }
     this.ctx = this.canvas.getContext('2d');
-    this.ctx.globalCompositeOperation = 'copy'; // each frame replaces the last, never stacks on it
     this.seed = Math.random() * 100;
     this.s = { open: 0, openV: 0, pupil: 0.2, pupilV: 0, gx: 0, gxV: 0, gy: 0, gyV: 0 };
     this.checked = false;
@@ -732,7 +734,6 @@
     box.appendChild(this.canvas);
     box.classList.add('creepy-drip-host');
     this.ctx = this.canvas.getContext('2d');
-    this.ctx.globalCompositeOperation = 'copy';
     this.seed = Math.random() * 100;
     this.drops = [];
     this.surge = 0;

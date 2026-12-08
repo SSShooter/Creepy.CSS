@@ -1241,22 +1241,6 @@
       &::-webkit-details-marker {
         display: none;
       }
-      /* a small eye that opens with the disclosure */
-      &::before {
-        content: '';
-        flex: none;
-        inline-size: 1.4em;
-        block-size: 0.85em;
-        border-radius: 50%;
-        background: radial-gradient(circle at 50% 50%, #000 0 16%, var(--creepy-blood) 18% 42%, transparent 44%),
-          var(--creepy-bone);
-        scale: 1 0.15;
-        transition: scale 0.35s var(--creepy-spring);
-      }
-    }
-
-    &[open] summary::before {
-      scale: 1 1;
     }
 
     & > :not(summary) {
