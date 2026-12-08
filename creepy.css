@@ -28,7 +28,7 @@
 
 @property --creepy-pct {
   syntax: '<percentage>';
-  inherits: false;
+  inherits: true;
   initial-value: 50%;
 }
 
@@ -99,7 +99,6 @@
   --creepy-surface: color-mix(in oklch, var(--creepy-blood) 7%, var(--creepy-void));
   --creepy-surface-2: color-mix(in oklch, var(--creepy-blood) 14%, var(--creepy-void));
   --creepy-line: color-mix(in oklch, var(--creepy-blood) 42%, transparent);
-  --creepy-glow: color-mix(in oklch, var(--creepy-arterial) 55%, transparent);
 
   /* type */
   --creepy-font-body: 'Special Elite', 'Courier New', 'Noto Serif SC', 'Songti SC', SimSun, serif;
@@ -382,7 +381,7 @@
     }
 
     &:hover {
-      filter: brightness(1.18) drop-shadow(0 0 0.6em var(--creepy-glow));
+      filter: brightness(1.18);
       &::after {
         scale: 1 1.5;
       }
@@ -493,9 +492,7 @@
       outline: none;
       border-color: var(--creepy-arterial);
       background: color-mix(in oklch, var(--creepy-blood) 16%, var(--creepy-void));
-      box-shadow:
-        0 0 0 3px color-mix(in oklch, var(--creepy-arterial) 28%, transparent),
-        0 0 1.4em color-mix(in oklch, var(--creepy-blood) 55%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--creepy-arterial) 28%, transparent);
     }
 
     &:user-invalid {
@@ -625,8 +622,7 @@
       --creepy-open 0.5s var(--creepy-spring),
       --creepy-gx 0.25s var(--creepy-ease),
       --creepy-gy 0.25s var(--creepy-ease),
-      color 0.3s,
-      text-shadow 0.3s;
+      color 0.3s;
 
     /* the eyeball, carved into an almond by two intersecting ellipses */
     &::before {
@@ -664,7 +660,6 @@
         var(--creepy-lid-bottom) center / 100% 100% no-repeat;
       -webkit-mask-composite: source-in;
       mask-composite: intersect;
-      filter: drop-shadow(0 0 0.35em color-mix(in oklch, var(--creepy-blood) 75%, transparent));
     }
 
     /* the sealed slit, shown while the eye is shut */
@@ -694,7 +689,6 @@
   label:has(> input[type='checkbox']:not([role='switch']):checked) {
     --creepy-open: 1;
     color: var(--creepy-arterial);
-    text-shadow: 0 0 0.6em color-mix(in oklch, var(--creepy-blood) 70%, transparent);
   }
 
   /* canvas drawn by creepy.js (the glow is painted by the shader, not by a filter) */
@@ -769,9 +763,7 @@
   label:has(> input[type='radio']:checked)::before {
     filter: none;
     scale: 1.12;
-    box-shadow:
-      0 0 0 1px var(--creepy-blood),
-      0 0 0.9em color-mix(in oklch, var(--creepy-arterial) 70%, transparent);
+    box-shadow: 0 0 0 2px var(--creepy-arterial);
   }
 
   input[type='radio']:focus-visible + label::before,
@@ -815,32 +807,33 @@
         box-shadow 0.3s;
     }
 
+    /* the drop: flat, pointed at the top, cut out of the vein by a dark outline */
     &::after {
       content: '';
       position: absolute;
       inset-block-start: 50%;
-      inset-inline-start: 0.2em;
-      inline-size: 1.1em;
-      block-size: 1.1em;
-      margin-block-start: -0.55em;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 35% 30%,
-        #fff 0 8%,
-        var(--creepy-arterial) 30%,
-        var(--creepy-blood) 70%
-      );
-      translate: calc(var(--creepy-open) * 1.5em) 0;
-      transition: translate 0.35s var(--creepy-spring);
+      inset-inline-start: 0.3em;
+      inline-size: 0.95em;
+      block-size: 0.95em;
+      margin-block-start: -0.375em;
+      border-radius: 0 50% 50% 50%;
+      rotate: 45deg;
+      background: var(--creepy-blood);
+      box-shadow: 0 0 0 1px var(--creepy-void);
+      translate: calc(var(--creepy-open) * 1.45em) 0;
+      transition:
+        translate 0.35s var(--creepy-spring),
+        background-color 0.3s;
     }
 
     &:has(input:checked) {
       --creepy-open: 1;
       &::before {
         background: color-mix(in oklch, var(--creepy-blood) 45%, var(--creepy-void));
-        box-shadow:
-          inset 0 0 0 1px var(--creepy-blood),
-          0 0 0.8em color-mix(in oklch, var(--creepy-blood) 60%, transparent);
+        box-shadow: inset 0 0 0 1px var(--creepy-blood);
+      }
+      &::after {
+        background: var(--creepy-arterial);
       }
     }
 
@@ -887,34 +880,27 @@
       background: var(--creepy-blood);
     }
 
+    /* a drop hanging on the line: flat, pointed at the top, outlined in the dark */
     &::-webkit-slider-thumb {
       appearance: none;
-      inline-size: 1.1em;
-      block-size: 1.1em;
-      margin-block-start: -0.4em;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-block-start: -0.25em;
       border: 0;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 35% 30%,
-        #fff 0 8%,
-        var(--creepy-arterial) 30%,
-        var(--creepy-blood) 70%
-      );
-      box-shadow: 0 0 0.7em var(--creepy-glow);
+      border-radius: 0 50% 50% 50%;
+      rotate: 45deg;
+      background: var(--creepy-arterial);
+      box-shadow: 0 0 0 1px var(--creepy-void);
     }
 
     &::-moz-range-thumb {
-      inline-size: 1.1em;
-      block-size: 1.1em;
+      inline-size: 1em;
+      block-size: 1em;
       border: 0;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle at 35% 30%,
-        #fff 0 8%,
-        var(--creepy-arterial) 30%,
-        var(--creepy-blood) 70%
-      );
-      box-shadow: 0 0 0.7em var(--creepy-glow);
+      border-radius: 0 50% 50% 50%;
+      rotate: 45deg;
+      background: var(--creepy-arterial);
+      box-shadow: 0 0 0 1px var(--creepy-void);
     }
 
     &:focus-visible {
@@ -943,10 +929,10 @@
       background: var(--creepy-clot);
     }
     &::-webkit-progress-value {
-      background: linear-gradient(90deg, var(--creepy-vein), var(--creepy-arterial));
+      background: linear-gradient(90deg, var(--creepy-blood), var(--creepy-arterial));
     }
     &::-moz-progress-bar {
-      background: linear-gradient(90deg, var(--creepy-vein), var(--creepy-arterial));
+      background: linear-gradient(90deg, var(--creepy-blood), var(--creepy-arterial));
     }
     &:indeterminate {
       background: repeating-linear-gradient(
@@ -1088,7 +1074,6 @@
       var(--creepy-clot) 55%,
       var(--creepy-vein)
     );
-    box-shadow: 0 0 12px var(--creepy-glow);
     -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     animation: creepy-spin 5s linear infinite;
@@ -1172,7 +1157,6 @@
       border-radius: 50% 50% 50% 0;
       rotate: -45deg;
       background: var(--creepy-arterial);
-      box-shadow: 0 0 0.6em var(--creepy-glow);
     }
 
     &:hover {
@@ -1258,9 +1242,7 @@
     border-radius: 6px;
     background: var(--creepy-void-2);
     color: var(--creepy-ink);
-    box-shadow:
-      0 0 0 1px #000,
-      0 0 4rem color-mix(in oklch, var(--creepy-blood) 55%, transparent);
+    box-shadow: 0 0 0 1px #000;
     opacity: 0;
     translate: 0 1rem;
     scale: 0.96;
@@ -1301,7 +1283,6 @@
     background: var(--creepy-void-2);
     color: var(--creepy-ink);
     font-size: 0.9em;
-    box-shadow: 0 0 2rem color-mix(in oklch, var(--creepy-blood) 45%, transparent);
     opacity: 0;
     translate: 0 0.4rem;
     transition:
@@ -1430,7 +1411,6 @@
     z-index: 1000;
     block-size: 3px;
     background: linear-gradient(90deg, var(--creepy-vein), var(--creepy-arterial), #fff);
-    box-shadow: 0 0 10px var(--creepy-glow);
     transform-origin: 0 50%;
     scale: 0 1;
 
